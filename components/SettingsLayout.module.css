@@ -1,0 +1,542 @@
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--surface-padding);
+  position: relative;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+      color-mix(in srgb, var(--primary) 8%, transparent) 0%, 
+      transparent 50%),
+    linear-gradient(135deg, 
+      var(--background) 0%, 
+      color-mix(in srgb, var(--surface) 80%, var(--primary) 3%) 50%,
+      var(--background) 100%);
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.3;
+  animation: float 10s ease-in-out infinite;
+  backdrop-filter: blur(1px);
+}
+
+.element1 {
+  top: 20%;
+  left: 15%;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 0s;
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.element2 {
+  top: 35%;
+  right: 20%;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 3s;
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary) 20%, transparent);
+}
+
+.element3 {
+  bottom: 40%;
+  left: 25%;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 12%, transparent),
+    color-mix(in srgb, var(--secondary) 8%, transparent));
+  animation-delay: 6s;
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.element4 {
+  top: 65%;
+  right: 30%;
+  width: 35px;
+  height: 35px;
+  background: radial-gradient(circle, var(--accent), transparent);
+  animation-delay: 9s;
+}
+
+.element5 {
+  bottom: 20%;
+  right: 15%;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, 
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    color-mix(in srgb, var(--accent) 10%, transparent));
+  animation-delay: 2s;
+  backdrop-filter: blur(6px);
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(2deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+  75% { transform: translateY(-12px) rotate(1deg); }
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 4%, transparent) 0%,
+    color-mix(in srgb, var(--background) 2%, transparent) 100%);
+  backdrop-filter: blur(0.5px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Animation Classes */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--animation-delay, 0s);
+  position: relative;
+  z-index: 2;
+}
+
+.animateOnScroll.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 85%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 75%, var(--primary) 5%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-medium),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--primary) 20%);
+  padding: var(--card-padding-lg);
+  margin-bottom: var(--section-gap);
+  transition: all var(--animation-duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 6%, transparent),
+    transparent
+  );
+  transition: left 1s ease;
+}
+
+.header:hover::before {
+  left: 100%;
+}
+
+.header:hover {
+  box-shadow: 
+    var(--shadow-float-strong),
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--card-border));
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.headerTitle {
+  font-family: var(--font-family-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, 
+    var(--card-foreground) 0%, 
+    var(--primary) 50%, 
+    var(--secondary) 80%,
+    var(--accent) 100%);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.2;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.headerSubtitle {
+  font-size: 1.125rem;
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--primary) 60%, var(--muted-foreground) 40%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.content {
+  display: flex;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  width: 320px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 85%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 75%, var(--primary) 5%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-medium),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--primary) 20%);
+  padding: var(--card-padding-lg);
+  height: fit-content;
+  position: sticky;
+  top: var(--spacing-6);
+  transition: all var(--animation-duration-normal) ease;
+}
+
+.sidebar:hover {
+  box-shadow: 
+    var(--shadow-float-strong),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  transform: translateY(-2px);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: all var(--animation-duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+  animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: var(--nav-delay, 0s);
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.navLink::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.navLink:hover::before {
+  left: 100%;
+}
+
+.navLink:hover {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--muted) 80%, transparent) 0%, 
+    color-mix(in srgb, var(--muted) 60%, var(--primary) 10%) 100%);
+  color: var(--foreground);
+  transform: translateX(4px);
+  box-shadow: 
+    var(--shadow-sm),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
+}
+
+.navLink.active {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 15%, transparent) 0%, 
+    color-mix(in srgb, var(--primary) 10%, var(--secondary) 5%) 100%);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 
+    var(--shadow-md),
+    inset 0 1px 0 color-mix(in srgb, var(--primary) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.navLink.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.mainPanel {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 80%, var(--secondary) 5%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-medium),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--secondary) 20%);
+  padding: var(--card-padding-lg);
+  transition: all var(--animation-duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mainPanel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+  background-size: 200% 100%;
+  animation: gradientFlow 4s ease-in-out infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.mainPanel:hover {
+  box-shadow: 
+    var(--shadow-float-strong),
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1200px) {
+  .content {
+    gap: var(--spacing-8);
+  }
+  
+  .sidebar {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-4);
+    gap: var(--spacing-8);
+  }
+
+  .header {
+    padding: var(--card-padding);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .headerTitle {
+    font-size: 1.875rem;
+  }
+
+  .headerSubtitle {
+    font-size: 1rem;
+  }
+
+  .content {
+    flex-direction: column;
+    gap: var(--spacing-6);
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: var(--card-padding);
+    position: static;
+    border-radius: var(--radius-xl);
+    gap: var(--spacing-1);
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navLink {
+    flex-shrink: 0;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-lg);
+    min-width: fit-content;
+  }
+
+  .navLink span {
+    white-space: nowrap;
+  }
+
+  .mainPanel {
+    padding: var(--card-padding);
+    width: 100%;
+  }
+
+  /* Hide some floating elements on mobile */
+  .element3,
+  .element4 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--spacing-3);
+    gap: var(--spacing-6);
+  }
+
+  .header {
+    padding: var(--card-padding-sm);
+  }
+
+  .headerTitle {
+    font-size: 1.625rem;
+  }
+
+  .headerSubtitle {
+    font-size: 0.9375rem;
+  }
+
+  .content {
+    gap: var(--spacing-4);
+  }
+
+  .sidebar {
+    padding: var(--card-padding-sm);
+    gap: 0;
+  }
+
+  .navLink {
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+  }
+
+  .mainPanel {
+    padding: var(--card-padding-sm);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingElement {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .header:hover,
+  .sidebar:hover,
+  .mainPanel:hover {
+    transform: none;
+  }
+  
+  .header::before,
+  .navLink::before {
+    display: none;
+  }
+  
+  .headerTitle {
+    animation: none;
+  }
+  
+  .mainPanel::before {
+    animation: none;
+  }
+  
+  .navLink {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

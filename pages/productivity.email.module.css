@@ -1,0 +1,204 @@
+.emailContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding: var(--card-padding);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-subtle);
+  min-height: 600px;
+}
+
+.emailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.headerLeft h2 {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 var(--spacing-1) 0;
+}
+
+.headerSubtitle {
+  font-size: var(--font-size-sm);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.connectionSection {
+  display: flex;
+  justify-content: center;
+}
+
+.insightsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.controlsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.searchSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.searchInputWrapper {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--spacing-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.searchInput {
+  padding-left: calc(var(--spacing-3) * 2 + 16px);
+}
+
+.emailListSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  flex: 1;
+}
+
+.emailList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pageInfo {
+  font-size: var(--font-size-sm);
+  color: var(--muted-foreground);
+  min-width: 80px;
+  text-align: center;
+}
+
+.emptyState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-16);
+  min-height: 300px;
+  color: var(--muted-foreground);
+}
+
+.emptyState h3,
+.errorState h3 {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  color: var(--foreground);
+  margin: var(--spacing-4) 0 var(--spacing-2) 0;
+}
+
+.emptyState p,
+.errorState p {
+  max-width: 400px;
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.errorState {
+  color: var(--error);
+}
+
+.errorState h3 {
+  color: var(--error);
+}
+
+.skeletonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.emailItemSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .emailHeader {
+    flex-direction: column;
+    gap: var(--spacing-4);
+    align-items: stretch;
+  }
+
+  .headerRight {
+    justify-content: center;
+  }
+
+  .controlsSection {
+    gap: var(--spacing-3);
+  }
+
+  .searchSection {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchInputWrapper {
+    max-width: none;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  .controlsSection {
+    background: color-mix(in srgb, var(--surface-elevated) 80%, transparent);
+  }
+}

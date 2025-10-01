@@ -1,0 +1,226 @@
+.resultsSection {
+  margin: var(--spacing-8) 0;
+  padding: 0;
+}
+
+.header {
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 var(--spacing-2) 0;
+  line-height: var(--line-height-tight);
+}
+
+.resultCount {
+  font-size: var(--font-size-lg);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* Loading State */
+.loadingState {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-12);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.loadingContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loadingTitle {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.loadingText {
+  font-size: var(--font-size-base);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* Error State */
+.errorState {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-8);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.errorContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.errorTitle {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--error);
+  margin: 0;
+}
+
+.errorText {
+  font-size: var(--font-size-base);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* Empty State */
+.emptyState {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-8);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.emptyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.emptyTitle {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.emptyText {
+  font-size: var(--font-size-base);
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+/* Results Container */
+.resultsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.categorySection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.categoryTitle {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+  padding-bottom: var(--spacing-2);
+  border-bottom: 2px solid var(--border);
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--spacing-4);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .resultsSection {
+    margin: var(--spacing-6) 0;
+  }
+
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .categoryTitle {
+    font-size: var(--font-size-lg);
+  }
+
+  .resultsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+
+  .loadingState,
+  .errorState,
+  .emptyState {
+    padding: var(--spacing-6);
+  }
+
+  .loadingTitle,
+  .errorTitle,
+  .emptyTitle {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Ensure smooth transitions */
+.resultsSection * {
+  transition: opacity var(--animation-duration-normal) var(--animation-ease);
+}
+
+/* Focus and accessibility */
+.resultsSection:focus-within {
+  outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .loadingState,
+  .errorState,
+  .emptyState {
+    border-width: 2px;
+  }
+
+  .categoryTitle {
+    border-bottom-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .loadingSpinner {
+    animation: none;
+  }
+
+  .resultsSection * {
+    transition: none;
+  }
+}

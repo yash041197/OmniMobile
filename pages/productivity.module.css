@@ -1,0 +1,543 @@
+.pageContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--surface-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-height: 100vh;
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 20%, 
+      color-mix(in srgb, var(--primary) 6%, transparent) 0%, 
+      transparent 50%),
+    linear-gradient(135deg, 
+      var(--background) 0%, 
+      color-mix(in srgb, var(--surface) 90%, var(--primary) 2%) 50%,
+      var(--background) 100%);
+}
+
+.header {
+  text-align: center;
+  padding: var(--spacing-8) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 60%, transparent);
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 80%, var(--primary) 3%) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-float-subtle);
+  margin-bottom: var(--spacing-4);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  margin: 0 0 var(--spacing-2) 0;
+  background: linear-gradient(135deg, 
+    var(--card-foreground) 0%, 
+    var(--primary) 50%, 
+    var(--secondary) 80%,
+    var(--accent) 100%);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.subtitle {
+  font-size: var(--font-size-lg);
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--primary) 60%, var(--muted-foreground) 40%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+.tabsContainer {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.tabsList {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-8);
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 80%, var(--primary) 5%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-2);
+  box-shadow: 
+    var(--shadow-float-medium),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--primary) 20%);
+}
+
+.tabTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-5);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  transition: all var(--animation-duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tabTrigger::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.tabTrigger:hover::before {
+  left: 100%;
+}
+
+.tabTrigger[data-state='active'] {
+  color: var(--primary-foreground);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: var(--shadow-primary);
+  transform: translateY(-2px);
+}
+
+.tabContent {
+  width: 100%;
+  min-height: 400px;
+  position: relative;
+}
+
+/* Overview specific styles */
+.overviewContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--card-gap-lg);
+  align-items: start;
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap-lg);
+}
+
+/* Email widget styles */
+.emailWidget {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 80%, var(--primary) 5%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-medium),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--primary) 20%);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  transition: all var(--animation-duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.emailWidget::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    transparent
+  );
+  transition: left 1s ease;
+}
+
+.emailWidget:hover::before {
+  left: 100%;
+}
+
+.emailWidget:hover {
+  box-shadow: 
+    var(--shadow-float-strong),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--card-border));
+}
+
+.emailHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--card-foreground);
+}
+
+.emailContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.emailEmptyState,
+.emailErrorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-8);
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.emailItem {
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.emailItem:hover {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border-color: var(--border);
+}
+
+.emailSender {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--card-foreground);
+}
+
+.emailSubject {
+  font-size: var(--font-size-sm);
+  color: var(--muted-foreground);
+  margin-top: var(--spacing-1);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.emailItemSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+}
+
+/* Email tab styles */
+.emailContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.emailMainContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.emailConnectionSection {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--card-border);
+}
+
+.emailInboxSection {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+
+.emailDisconnectedState {
+  padding: var(--card-padding);
+}
+
+.emailList {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border-subtle);
+}
+
+.emailList .emailItem {
+  padding: var(--spacing-4);
+  background: var(--card);
+  border: none;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "sender subject date"
+    "sender snippet date";
+  gap: var(--spacing-2);
+  align-items: start;
+  transition: background-color var(--animation-duration-fast) ease;
+}
+
+.emailList .emailItem:hover {
+  background: color-mix(in srgb, var(--primary) 5%, var(--card));
+}
+
+.emailList .emailItem:first-child {
+  border-top-left-radius: var(--radius-card-inner);
+  border-top-right-radius: var(--radius-card-inner);
+}
+
+.emailList .emailItem:last-child {
+  border-bottom-left-radius: var(--radius-card-inner);
+  border-bottom-right-radius: var(--radius-card-inner);
+}
+
+.sender {
+  grid-area: sender;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--card-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subject {
+  grid-area: subject;
+  font-weight: 500;
+  font-size: var(--font-size-base);
+  color: var(--card-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snippet {
+  grid-area: snippet;
+  font-size: var(--font-size-sm);
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date {
+  grid-area: date;
+  font-size: var(--font-size-xs);
+  color: var(--muted-foreground);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.skeletonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--card-padding);
+}
+
+.errorState,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12);
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.errorState h3,
+.emptyState h3 {
+  color: var(--card-foreground);
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.errorState p,
+.emptyState p {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.errorHint {
+  font-size: var(--font-size-sm) !important;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.syncingIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .overviewContainer {
+    grid-template-columns: 1fr;
+    gap: var(--card-gap);
+  }
+  
+  .column {
+    gap: var(--card-gap);
+  }
+
+  .emailList .emailItem {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "sender"
+      "subject"
+      "snippet"
+      "date";
+    gap: var(--spacing-1);
+  }
+
+  .date {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .pageContainer {
+    padding: var(--spacing-4);
+    gap: var(--spacing-8);
+  }
+
+  .header {
+    padding: var(--spacing-6) 0;
+    margin-bottom: var(--spacing-2);
+  }
+
+  .title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .tabsList {
+    overflow-x: auto;
+    justify-content: flex-start;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+    padding: var(--spacing-1);
+  }
+
+  .tabsList::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  .tabTrigger {
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--font-size-sm);
+  }
+
+  .emailList .emailItem {
+    padding: var(--spacing-3);
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContainer {
+    padding: var(--spacing-3);
+    gap: var(--spacing-6);
+  }
+
+  .header {
+    padding: var(--spacing-4) 0;
+  }
+
+  .title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .overviewContainer {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
+  }
+
+  .emailWidget,
+  .emailConnectionSection,
+  .emailInboxSection {
+    padding: var(--spacing-4);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .tabTrigger::before,
+  .emailWidget::before {
+    display: none;
+  }
+  
+  .tabTrigger:hover,
+  .emailWidget:hover,
+  .tabTrigger[data-state='active'] {
+    transform: none;
+  }
+  
+  .title {
+    animation: none;
+  }
+
+  .syncingIcon {
+    animation: none;
+  }
+}

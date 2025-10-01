@@ -1,0 +1,465 @@
+.psSection {
+  padding: var(--spacing-20) var(--spacing-4);
+  background: linear-gradient(135deg, 
+    var(--surface) 0%, 
+    color-mix(in srgb, var(--background) 80%, var(--primary) 2%) 50%,
+    var(--surface) 100%);
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+      color-mix(in srgb, var(--primary) 6%, transparent) 0%, 
+      transparent 50%),
+    linear-gradient(135deg, 
+      color-mix(in srgb, var(--surface) 5%, transparent) 0%,
+      color-mix(in srgb, var(--background) 3%, transparent) 100%);
+  backdrop-filter: blur(0.5px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.3;
+  animation: float 14s ease-in-out infinite;
+  backdrop-filter: blur(2px);
+}
+
+.element1 {
+  top: 10%;
+  left: 5%;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 12%, transparent),
+    color-mix(in srgb, var(--secondary) 8%, transparent));
+  animation-delay: 0s;
+  border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.element2 {
+  top: 30%;
+  right: 8%;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--secondary) 10%, transparent),
+    color-mix(in srgb, var(--accent) 6%, transparent));
+  animation-delay: 3.5s;
+  border: 1px solid color-mix(in srgb, var(--secondary) 12%, transparent);
+}
+
+.element3 {
+  bottom: 20%;
+  left: 10%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--accent) 8%, transparent), 
+    transparent);
+  animation-delay: 7s;
+}
+
+.element4 {
+  bottom: 40%;
+  right: 15%;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--success) 8%, transparent),
+    color-mix(in srgb, var(--primary) 6%, transparent));
+  animation-delay: 10.5s;
+  border: 1px solid color-mix(in srgb, var(--success) 10%, transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(5deg); }
+  50% { transform: translateY(-10px) rotate(-5deg); }
+  75% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: var(--spacing-16);
+}
+
+/* Animation Classes */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--animation-delay, 0s);
+}
+
+.animateOnScroll.animate {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  margin-bottom: var(--spacing-4);
+  color: var(--foreground);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+  color: var(--muted-foreground);
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-10);
+}
+
+.card {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 95%, transparent),
+    color-mix(in srgb, var(--surface) 85%, transparent));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-3xl);
+  box-shadow: 
+    0 20px 60px color-mix(in srgb, var(--foreground) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 2%, transparent) 0%,
+    transparent 50%,
+    color-mix(in srgb, var(--secondary) 1%, transparent) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+  box-shadow: 
+    0 32px 80px color-mix(in srgb, var(--foreground) 12%, transparent),
+    0 12px 40px color-mix(in srgb, var(--primary) 15%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.cardGlow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--primary) 8%, transparent) 0%,
+    transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+}
+
+.problem {
+  padding: var(--spacing-8);
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface-elevated) 90%, transparent),
+    color-mix(in srgb, var(--muted) 80%, transparent));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
+}
+
+.problem p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--muted-foreground);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.solution {
+  padding: var(--spacing-8);
+}
+
+.solutionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  margin-bottom: var(--spacing-6);
+}
+
+.iconWrapper {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, 
+    var(--primary) 0%, 
+    color-mix(in srgb, var(--primary) 80%, var(--secondary) 20%) 100%);
+  color: var(--primary-foreground);
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--primary) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.iconWrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, white 25%, transparent),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.card:hover .iconWrapper {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    0 16px 48px color-mix(in srgb, var(--primary) 40%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 30%, transparent);
+}
+
+.card:hover .iconWrapper::before {
+  left: 100%;
+}
+
+.iconWrapper svg {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .iconWrapper svg {
+  transform: scale(1.1);
+}
+
+.solutionTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--card-foreground);
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.benefitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.benefitsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--secondary);
+  transition: all 0.3s ease;
+}
+
+.card:hover .checkIcon {
+  color: var(--success);
+  transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-12);
+  }
+  
+  .title {
+    font-size: 4rem;
+  }
+  
+  .subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .psSection {
+    padding: var(--spacing-16) var(--spacing-4);
+  }
+  
+  .heading {
+    margin-bottom: var(--spacing-12);
+  }
+  
+  .grid {
+    gap: var(--spacing-8);
+  }
+  
+  .card {
+    border-radius: var(--radius-2xl);
+  }
+  
+  .problem {
+    padding: var(--spacing-6);
+  }
+  
+  .problem p {
+    font-size: 1.125rem;
+  }
+  
+  .solution {
+    padding: var(--spacing-6);
+  }
+  
+  .solutionHeader {
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-5);
+  }
+  
+  .iconWrapper {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .iconWrapper svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .solutionTitle {
+    font-size: 1.375rem;
+  }
+  
+  .benefitsList {
+    gap: var(--spacing-3);
+  }
+  
+  .benefitsList li {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .solutionHeader {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-3);
+  }
+  
+  .iconWrapper {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .iconWrapper svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Hide some floating elements on mobile */
+  .element3,
+  .element4 {
+    display: none;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingElement {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px);
+  }
+  
+  .iconWrapper::before {
+    display: none;
+  }
+}

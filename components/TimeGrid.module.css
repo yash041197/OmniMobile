@@ -1,0 +1,59 @@
+.timeGrid {
+  display: flex;
+  flex-direction: column;
+  width: 80px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+}
+
+.timeGridHeader {
+  height: 80px; /* Match the day header height */
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.timeLabels {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeLabel {
+  height: 60px; /* TIME_SLOT_HEIGHT constant */
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+.timeLabel:first-child {
+  align-items: center; /* Center the first time label */
+}
+
+.timeText {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  transform: translateY(-50%);
+}
+
+.timeLabel:first-child .timeText {
+  transform: none; /* Don't offset the first label */
+}
+
+@media (max-width: 768px) {
+  .timeGrid {
+    width: 60px;
+  }
+  
+  .timeText {
+    font-size: 0.7rem;
+  }
+  
+  .timeLabel {
+    padding: var(--spacing-1);
+  }
+}

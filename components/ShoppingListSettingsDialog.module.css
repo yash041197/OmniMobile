@@ -1,0 +1,133 @@
+.dialog {
+  max-width: 500px;
+  width: 90vw;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--spacing-6);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.tab:hover {
+  color: var(--foreground);
+  background-color: var(--muted-hover);
+}
+
+.activeTab {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.activeTab:hover {
+  background-color: color-mix(in srgb, var(--primary), white 95%);
+}
+
+.content {
+  min-height: 200px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.errorInput {
+  border-color: var(--error);
+}
+
+.error {
+  font-size: 0.8125rem;
+  color: var(--error);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-3);
+  padding-top: var(--spacing-2);
+}
+
+.manageSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.manageOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+}
+
+.optionInfo {
+  flex: 1;
+}
+
+.optionTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 var(--spacing-1) 0;
+  color: var(--foreground);
+}
+
+.optionDescription {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .dialog {
+    width: 95vw;
+    max-height: 85vh;
+  }
+
+  .manageOption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+
+  .formActions {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}
