@@ -1,0 +1,426 @@
+.featuresSection {
+  padding: var(--spacing-20) var(--spacing-4);
+  background: linear-gradient(135deg, 
+    var(--background) 0%, 
+    color-mix(in srgb, var(--surface) 60%, var(--secondary) 3%) 50%,
+    var(--background) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.3;
+  animation: float 10s ease-in-out infinite;
+  backdrop-filter: blur(2px);
+}
+
+.element1 {
+  top: 10%;
+  left: 5%;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 12%, transparent),
+    color-mix(in srgb, var(--secondary) 8%, transparent));
+  animation-delay: 0s;
+  border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.element2 {
+  top: 30%;
+  right: 8%;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--secondary) 10%, transparent),
+    color-mix(in srgb, var(--accent) 6%, transparent));
+  animation-delay: 2s;
+  border: 1px solid color-mix(in srgb, var(--secondary) 12%, transparent);
+}
+
+.element3 {
+  bottom: 20%;
+  left: 10%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--accent) 8%, transparent), 
+    transparent);
+  animation-delay: 4s;
+}
+
+.element4 {
+  bottom: 40%;
+  right: 15%;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    color-mix(in srgb, var(--accent) 5%, transparent));
+  animation-delay: 6s;
+  border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(5deg); }
+  50% { transform: translateY(-10px) rotate(-5deg); }
+  75% { transform: translateY(-15px) rotate(3deg); }
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 3%, transparent) 0%,
+    color-mix(in srgb, var(--background) 2%, transparent) 100%);
+  backdrop-filter: blur(0.5px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Animation Classes */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--animation-delay, 0s);
+}
+
+.animateOnScroll.animate {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: var(--spacing-16);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: var(--spacing-4);
+  color: var(--foreground);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.gradientText {
+  background: linear-gradient(135deg, 
+    var(--primary) 0%, 
+    var(--secondary) 50%,
+    var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--muted-foreground);
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-8);
+}
+
+.card {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 85%, transparent),
+    color-mix(in srgb, var(--card) 75%, transparent));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: var(--spacing-8);
+  border-radius: var(--radius-2xl);
+  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--foreground) 6%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.cardBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+      color-mix(in srgb, var(--primary) 5%, transparent) 0%, 
+      transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover .cardBackground {
+  opacity: 1;
+}
+
+.cardGlow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--primary) 12%, transparent) 0%,
+    transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card:hover {
+  transform: 
+    translateY(-8px) 
+    rotateX(var(--rotate-x, 0deg)) 
+    rotateY(var(--rotate-y, 0deg)) 
+    scale(1.02);
+  box-shadow: 
+    0 20px 60px color-mix(in srgb, var(--foreground) 12%, transparent),
+    0 8px 32px color-mix(in srgb, var(--primary) 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+}
+
+.cardIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, 
+    var(--primary) 0%, 
+    color-mix(in srgb, var(--primary) 80%, var(--secondary) 20%) 100%);
+  color: var(--primary-foreground);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--primary) 25%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardIcon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, white 25%, transparent),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.card:hover .cardIcon {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 
+    0 16px 48px color-mix(in srgb, var(--primary) 35%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 30%, transparent);
+}
+
+.card:hover .cardIcon::before {
+  left: 100%;
+}
+
+.iconGlow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--primary-foreground) 20%, transparent) 0%,
+    transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover .iconGlow {
+  opacity: 1;
+}
+
+.cardIcon svg {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.card:hover .cardIcon svg {
+  transform: scale(1.1);
+}
+
+.cardTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--surface-foreground);
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.cardPoints {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.cardPoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.pointIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--secondary);
+  transition: all 0.3s ease;
+}
+
+.card:hover .pointIcon {
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .featuresSection {
+    padding: var(--spacing-20) var(--spacing-8);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .subtitle {
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: var(--spacing-6);
+  }
+
+  .cardIcon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cardIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cardTitle {
+    font-size: 1.25rem;
+  }
+
+  .cardPoints li {
+    font-size: 0.9375rem;
+  }
+
+  /* Hide some floating elements on mobile */
+  .element3,
+  .element4 {
+    display: none;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingElement {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .card:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  .cardIcon::before {
+    display: none;
+  }
+}

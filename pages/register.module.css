@@ -1,0 +1,758 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+      color-mix(in srgb, var(--primary) 12%, transparent) 0%, 
+      transparent 50%),
+    linear-gradient(135deg, 
+      var(--background) 0%, 
+      color-mix(in srgb, var(--surface) 80%, var(--primary) 6%) 50%,
+      var(--background) 100%);
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  padding: var(--spacing-4);
+  font-family: var(--font-family-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.35;
+  animation: float 16s ease-in-out infinite;
+  backdrop-filter: blur(3px);
+}
+
+.element1 {
+  top: 12%;
+  left: 8%;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 0s;
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.element2 {
+  top: 20%;
+  right: 15%;
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 3s;
+  box-shadow: 0 10px 35px color-mix(in srgb, var(--secondary) 30%, transparent);
+}
+
+.element3 {
+  top: 50%;
+  left: 18%;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 6s;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.element4 {
+  bottom: 30%;
+  right: 20%;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 20%, transparent),
+    color-mix(in srgb, var(--secondary) 15%, transparent));
+  animation-delay: 9s;
+  backdrop-filter: blur(12px);
+  border: 2px solid color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.element5 {
+  bottom: 15%;
+  left: 25%;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, var(--success), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 2s;
+  box-shadow: 0 7px 28px color-mix(in srgb, var(--success) 30%, transparent);
+}
+
+.element6 {
+  top: 65%;
+  right: 8%;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--info) 18%, transparent),
+    color-mix(in srgb, var(--primary) 12%, transparent));
+  animation-delay: 5s;
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--info) 25%, transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-30px) rotate(3deg); }
+  50% { transform: translateY(-18px) rotate(-3deg); }
+  75% { transform: translateY(-24px) rotate(2deg); }
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 8%, transparent) 0%,
+    color-mix(in srgb, var(--background) 5%, transparent) 100%);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Animation Classes */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--animation-delay, 0s);
+  position: relative;
+  z-index: 2;
+}
+
+.animateOnScroll.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.registerCard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 28rem;
+  perspective: 1000px;
+  animation: cardEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.cardGlow {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 25%, transparent) 0%,
+    color-mix(in srgb, var(--secondary) 20%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 15%, transparent) 100%);
+  border-radius: calc(var(--radius-2xl) + 3px);
+  opacity: 0.8;
+  blur: 25px;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.cardContent {
+  position: relative;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 80%, var(--primary) 5%) 50%,
+    color-mix(in srgb, var(--card) 80%, var(--secondary) 5%) 100%);
+  backdrop-filter: blur(25px);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--primary) 30%);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-dramatic),
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  transition: all var(--animation-duration-normal) ease;
+  overflow: hidden;
+}
+
+.cardContent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    transparent
+  );
+  transition: left 1.5s ease;
+}
+
+.cardContent:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    var(--shadow-2xl),
+    inset 0 1px 0 color-mix(in srgb, white 25%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--card-border));
+}
+
+.cardContent:hover::before {
+  left: 100%;
+}
+
+.cardContent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    var(--primary) 20%,
+    var(--secondary) 50%,
+    var(--accent) 80%,
+    transparent 100%);
+}
+
+.authenticatedBanner {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 10%, var(--card)) 0%,
+    color-mix(in srgb, var(--primary) 6%, var(--card)) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--card-border));
+  border-radius: var(--radius-xl);
+  box-shadow: 
+    var(--shadow-md),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.authenticatedBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  background-size: 200% 100%;
+  animation: gradientFlow 3s ease-in-out infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.bannerContent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-3);
+}
+
+.bannerIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--primary);
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.bannerText {
+  flex: 1;
+}
+
+.bannerTitle {
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, 
+    var(--card-foreground) 0%,
+    color-mix(in srgb, var(--primary) 70%, var(--card-foreground) 30%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 var(--spacing-1);
+  line-height: 1.4;
+}
+
+.bannerSubtitle {
+  font-size: 0.8125rem;
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--primary) 50%, var(--muted-foreground) 50%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.bannerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  justify-content: flex-end;
+}
+
+.bannerLink {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--animation-duration-fast) ease;
+}
+
+.bannerLink:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.logoutButton {
+  font-size: 0.8125rem;
+}
+
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.logoContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-2);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  border-radius: var(--radius-full);
+  box-shadow: 
+    var(--shadow-lg),
+    inset 0 1px 0 color-mix(in srgb, white 25%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, color-mix(in srgb, white 20%, transparent) 50%, transparent 70%);
+  animation: logoShine 4s linear infinite;
+}
+
+.logoText {
+  font-family: var(--font-family-heading);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: white;
+  z-index: 1;
+  position: relative;
+  text-shadow: 0 1px 2px color-mix(in srgb, black 20%, transparent);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, 
+    var(--card-foreground) 0%, 
+    var(--primary) 30%, 
+    var(--secondary) 60%,
+    var(--accent) 90%,
+    var(--card-foreground) 100%);
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  animation: titleGradient 8s ease-in-out infinite;
+}
+
+@keyframes titleGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--primary) 40%, var(--muted-foreground) 60%) 50%,
+    color-mix(in srgb, var(--secondary) 30%, var(--muted-foreground) 70%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  max-width: 42ch;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 400;
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin: var(--spacing-2) 0;
+  position: relative;
+}
+
+.separatorLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    color-mix(in srgb, var(--border) 70%, var(--primary) 30%) 20%,
+    color-mix(in srgb, var(--border) 70%, var(--secondary) 30%) 80%,
+    transparent 100%);
+}
+
+.separatorText {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--primary) 50%, var(--muted-foreground) 50%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 var(--spacing-2);
+  background-color: var(--card);
+  position: relative;
+}
+
+.footer {
+  padding-top: var(--spacing-4);
+  border-top: 2px solid color-mix(in srgb, var(--card-border) 50%, var(--primary) 50%);
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-full);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.footerText {
+  text-align: center;
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--primary) 40%, var(--muted-foreground) 60%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--animation-duration-fast) ease;
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  transform: scaleX(0);
+  transition: transform var(--animation-duration-normal) ease;
+  border-radius: var(--radius-full);
+}
+
+.link:hover {
+  color: color-mix(in srgb, var(--primary) 90%, var(--card-foreground) 10%);
+  transform: translateY(-1px);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}
+
+.link:active {
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) rotateX(15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes logoShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .container {
+    padding: var(--spacing-3);
+    min-height: 100vh;
+    align-items: flex-start;
+    padding-top: var(--spacing-8);
+  }
+
+  .registerCard {
+    max-width: 100%;
+  }
+
+  .cardContent {
+    padding: var(--spacing-6);
+    gap: var(--spacing-6);
+    border-radius: var(--radius-xl);
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .logoText {
+    font-size: 0.8125rem;
+  }
+
+  /* Hide some floating elements on mobile */
+  .element4,
+  .element5,
+  .element6 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--spacing-2);
+    padding-top: var(--spacing-6);
+  }
+
+  .cardContent {
+    padding: var(--spacing-5);
+    gap: var(--spacing-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .formSection {
+    gap: var(--spacing-5);
+  }
+
+  .logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .logoText {
+    font-size: 0.75rem;
+  }
+
+  /* Hide more floating elements on small mobile */
+  .element3 {
+    display: none;
+  }
+}
+
+/* Dark mode enhancements */
+:global(.dark) .cardGlow {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 35%, transparent) 0%,
+    color-mix(in srgb, var(--secondary) 30%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 25%, transparent) 100%);
+}
+
+:global(.dark) .cardContent {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 85%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 75%, var(--primary) 8%) 50%,
+    color-mix(in srgb, var(--card) 75%, var(--secondary) 8%) 100%);
+  border-color: color-mix(in srgb, var(--border) 60%, var(--primary) 40%);
+  box-shadow: 
+    var(--shadow-2xl),
+    inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+}
+
+:global(.dark) .authenticatedBanner {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 15%, var(--card)) 0%,
+    color-mix(in srgb, var(--primary) 8%, var(--card)) 100%);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+/* Focus and interaction states */
+.registerCard:hover .cardContent {
+  transform: translateY(-8px);
+}
+
+.registerCard:hover .cardGlow {
+  opacity: 1;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .cardEntrance,
+  .glowPulse,
+  .logoShine,
+  .titleGradient,
+  .gradientFlow {
+    animation: none;
+  }
+  
+  .floatingElement {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .registerCard:hover .cardContent {
+    transform: none;
+  }
+  
+  .link:hover {
+    transform: none;
+  }
+  
+  .cardContent::before {
+    display: none;
+  }
+  
+  .link::after {
+    display: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .cardContent {
+    border-width: 2px;
+    border-color: var(--primary);
+  }
+  
+  .title,
+  .subtitle,
+  .separatorText,
+  .footerText {
+    background: none;
+    color: var(--card-foreground);
+    -webkit-text-fill-color: unset;
+  }
+  
+  .link {
+    text-decoration: underline;
+  }
+
+  .floatingElement {
+    opacity: 0.6;
+  }
+}

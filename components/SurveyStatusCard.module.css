@@ -1,0 +1,76 @@
+.statusCard {
+  background-color: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-20) var(--card-padding-lg);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.statusIcon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--spacing-4);
+}
+
+.success .statusIcon {
+  color: var(--success);
+}
+
+.pending .statusIcon {
+  color: var(--warning);
+}
+
+.error .statusIcon {
+  color: var(--error);
+}
+
+.default .statusIcon {
+  color: var(--primary);
+}
+
+.statusTitle {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.statusMessage {
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  max-width: 400px;
+  margin-bottom: var(--spacing-6);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .statusTitle {
+    font-size: 1.75rem;
+  }
+  
+  .statusMessage {
+    font-size: 1rem;
+  }
+  
+  .actions {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+}

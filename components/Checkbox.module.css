@@ -1,0 +1,88 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+/* Hide the default checkbox but keep it accessible */
+.checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  cursor: pointer;
+}
+
+.customCheckbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  transition:
+    background-color var(--animation-duration-fast) ease,
+    border-color var(--animation-duration-fast) ease,
+    box-shadow var(--animation-duration-fast) ease;
+}
+
+.checkIcon {
+  color: var(--primary-foreground);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--animation-duration-fast) ease,
+    transform var(--animation-duration-fast) ease;
+}
+
+/* Checked state */
+.checkbox:checked + .label .customCheckbox {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkbox:checked + .label .checkIcon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hover state */
+.container:hover .customCheckbox {
+  border-color: var(--primary);
+}
+
+/* Focus state */
+.checkbox:focus-visible + .label .customCheckbox {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Disabled state */
+.checkbox:disabled + .label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.checkbox:disabled + .label .customCheckbox {
+  background-color: var(--muted);
+  border-color: var(--border);
+}
+
+.checkbox:disabled:checked + .label .customCheckbox {
+  background-color: var(--muted-foreground);
+  border-color: var(--muted-foreground);
+}

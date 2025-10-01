@@ -1,0 +1,421 @@
+.footer {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 95%, var(--primary) 2%) 0%, 
+    color-mix(in srgb, var(--background) 90%, var(--secondary) 1%) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  padding: var(--spacing-8) var(--spacing-4) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 5%, transparent) 0%,
+    color-mix(in srgb, var(--background) 3%, transparent) 100%);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.3;
+  animation: float 12s ease-in-out infinite;
+  backdrop-filter: blur(2px);
+}
+
+.element1 {
+  top: 20%;
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    color-mix(in srgb, var(--secondary) 8%, transparent));
+  animation-delay: 0s;
+  border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.element2 {
+  bottom: 30%;
+  right: 15%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--accent) 8%, transparent), 
+    transparent);
+  animation-delay: 4s;
+}
+
+.element3 {
+  top: 60%;
+  left: 70%;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--secondary) 8%, transparent),
+    color-mix(in srgb, var(--accent) 5%, transparent));
+  animation-delay: 8s;
+  border: 1px solid color-mix(in srgb, var(--secondary) 12%, transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(2deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+  75% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Animation Classes */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--animation-delay, 0s);
+}
+
+.animateOnScroll.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding-bottom: var(--spacing-6);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  text-decoration: none;
+  color: var(--foreground);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: fit-content;
+  position: relative;
+}
+
+.logo::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    color-mix(in srgb, var(--secondary) 5%, transparent));
+  border-radius: var(--radius-xl);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.logo:hover::before {
+  opacity: 1;
+}
+
+.logo:hover {
+  transform: translateY(-3px);
+}
+
+.logoWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoIcon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--foreground) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.logo:hover .logoIcon {
+  box-shadow: 
+    0 16px 48px color-mix(in srgb, var(--primary) 20%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 30%, transparent);
+  transform: scale(1.05);
+}
+
+.logoGlow {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-xl);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+  filter: blur(12px);
+}
+
+.logo:hover .logoGlow {
+  opacity: 0.4;
+}
+
+.logoText {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, 
+    var(--primary) 0%, 
+    var(--secondary) 50%,
+    var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.tagline {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-10);
+}
+
+.linkColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.columnTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 var(--spacing-2);
+  position: relative;
+}
+
+.columnTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: var(--radius-full);
+}
+
+.footerLink {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  padding: var(--spacing-2) 0;
+  width: fit-content;
+}
+
+.footerLink::before {
+  content: '';
+  position: absolute;
+  inset: -4px -8px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 5%, transparent),
+    color-mix(in srgb, var(--secondary) 3%, transparent));
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.footerLink:hover::before {
+  opacity: 1;
+}
+
+.footerLink:hover {
+  color: var(--primary);
+  transform: translateX(4px);
+}
+
+.footerLink::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius-full);
+}
+
+.footerLink:hover::after {
+  width: 100%;
+}
+
+.bottomBar {
+  border-top: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
+  padding: var(--spacing-4) 0;
+  text-align: center;
+  position: relative;
+}
+
+.bottomBar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent,
+    var(--primary),
+    var(--secondary),
+    transparent);
+}
+
+.copyright {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .footer {
+    padding: var(--spacing-12) var(--spacing-8) 0;
+  }
+
+  .mainContent {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-8);
+  }
+
+  .brand {
+    flex-shrink: 0;
+    max-width: 300px;
+  }
+
+  .linksGrid {
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: end;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .bottomBar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding: var(--spacing-12) var(--spacing-8) 0;
+  }
+
+  .logoIcon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .logoText {
+    font-size: 1.75rem;
+  }
+
+  .tagline {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .linksGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+
+  .logoIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logoText {
+    font-size: 1.25rem;
+  }
+
+  /* Hide some floating elements on mobile */
+  .element2,
+  .element3 {
+    display: none;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingElement {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .logo:hover,
+  .footerLink:hover {
+    transform: none;
+  }
+}

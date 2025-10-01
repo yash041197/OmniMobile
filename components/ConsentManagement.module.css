@@ -1,0 +1,223 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.description {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.versionInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background-color: var(--muted);
+  border-radius: var(--radius);
+  font-size: var(--font-size-sm);
+}
+
+.versionLabel {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.versionValue {
+  color: var(--foreground);
+  font-family: var(--font-family-monospace);
+  background-color: var(--surface);
+  padding: 0.125rem var(--spacing-2);
+  border-radius: var(--radius-sm);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.consentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.consentItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) 0;
+}
+
+.consentInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex: 1;
+}
+
+.consentHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+}
+
+.consentTitle {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  color: var(--foreground);
+  margin: 0;
+}
+
+.statusBadge {
+  padding: 0.125rem var(--spacing-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.statusBadge[data-granted="true"] {
+  background-color: color-mix(in srgb, var(--success), white 90%);
+  color: var(--success);
+}
+
+.statusBadge[data-granted="false"] {
+  background-color: color-mix(in srgb, var(--muted-foreground), white 90%);
+  color: var(--muted-foreground);
+}
+
+.consentDescription {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.actionGroup {
+  display: flex;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+}
+
+.actionIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.dangerZone {
+  padding: var(--spacing-6);
+  background-color: color-mix(in srgb, var(--error), white 97%);
+  border: 1px solid color-mix(in srgb, var(--error), white 85%);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.dangerHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.warningIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--error);
+  flex-shrink: 0;
+}
+
+.dangerTitle {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  color: var(--error);
+  margin: 0;
+}
+
+.dangerDescription {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+  margin: 0;
+}
+
+/* Dark mode adjustments */
+:global(.dark) .statusBadge[data-granted="true"] {
+  background-color: color-mix(in srgb, var(--success), black 80%);
+  color: var(--success);
+}
+
+:global(.dark) .statusBadge[data-granted="false"] {
+  background-color: color-mix(in srgb, var(--muted-foreground), black 80%);
+  color: var(--muted-foreground);
+}
+
+:global(.dark) .dangerZone {
+  background-color: color-mix(in srgb, var(--error), black 90%);
+  border-color: color-mix(in srgb, var(--error), black 75%);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .consentItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) 0;
+  }
+
+  .consentHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+
+  .actionGroup {
+    flex-direction: column;
+  }
+
+  .dangerZone {
+    padding: var(--spacing-4);
+  }
+}

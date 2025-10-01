@@ -1,0 +1,456 @@
+.errorContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 50% 50%, 
+      color-mix(in srgb, var(--error) 8%, transparent) 0%, 
+      transparent 50%),
+    linear-gradient(135deg, 
+      var(--background) 0%, 
+      color-mix(in srgb, var(--surface) 80%, var(--error) 3%) 50%,
+      var(--background) 100%);
+  padding: var(--spacing-4);
+  font-family: var(--font-family-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.25;
+  animation: float 10s ease-in-out infinite;
+  backdrop-filter: blur(2px);
+}
+
+.element1 {
+  top: 15%;
+  left: 12%;
+  width: 75px;
+  height: 75px;
+  background: linear-gradient(135deg, var(--error), var(--warning));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 0s;
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--error) 20%, transparent);
+}
+
+.element2 {
+  top: 60%;
+  right: 18%;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, var(--warning), var(--error));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  animation-delay: 3s;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--warning) 20%, transparent);
+}
+
+.element3 {
+  bottom: 20%;
+  left: 20%;
+  width: 95px;
+  height: 95px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--error) 12%, transparent),
+    color-mix(in srgb, var(--warning) 8%, transparent));
+  animation-delay: 1.5s;
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--error) 20%, transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-25px) rotate(2deg); }
+  50% { transform: translateY(-15px) rotate(-2deg); }
+  75% { transform: translateY(-20px) rotate(1deg); }
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 4%, transparent) 0%,
+    color-mix(in srgb, var(--background) 3%, transparent) 100%);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.errorCard {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 80%, var(--error) 3%) 50%,
+    color-mix(in srgb, var(--card) 80%, var(--warning) 2%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-strong),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 60%, var(--error) 25%);
+  padding: var(--card-padding-lg);
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-6);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.errorIcon {
+  color: var(--error);
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--spacing-2);
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--error) 25%, transparent));
+}
+
+.errorTitle {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, 
+    var(--error) 0%,
+    color-mix(in srgb, var(--error) 80%, var(--card-foreground) 20%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.errorMessage {
+  font-size: 1.125rem;
+  background: linear-gradient(135deg, 
+    var(--card-foreground) 0%,
+    color-mix(in srgb, var(--error) 30%, var(--card-foreground) 70%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0;
+}
+
+.retryInfo {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--warning) 6%, var(--card)) 0%,
+    color-mix(in srgb, var(--warning) 3%, var(--card)) 100%);
+  border: 1px solid color-mix(in srgb, var(--warning) 20%, var(--card-border));
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-3) var(--spacing-4);
+  width: 100%;
+  max-width: 400px;
+}
+
+.retryText {
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, 
+    var(--warning) 0%,
+    color-mix(in srgb, var(--warning) 80%, var(--card-foreground) 20%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  font-weight: 600;
+}
+
+.errorActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  width: 100%;
+  max-width: 400px;
+}
+
+.primaryAction {
+  background: linear-gradient(135deg, var(--error), var(--warning));
+  border-color: transparent;
+}
+
+.primaryAction:hover:not(:disabled) {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--error) 90%, black 10%), 
+    color-mix(in srgb, var(--warning) 90%, black 10%));
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.correlationInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--info) 6%, var(--card)) 0%,
+    color-mix(in srgb, var(--info) 3%, var(--card)) 100%);
+  border: 1px solid color-mix(in srgb, var(--info) 20%, var(--card-border));
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  width: 100%;
+  max-width: 400px;
+}
+
+.correlationItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.correlationLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--info);
+  min-width: 80px;
+}
+
+.correlationValue {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.errorId {
+  background: color-mix(in srgb, var(--info) 8%, var(--card));
+  color: var(--info);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid color-mix(in srgb, var(--info) 25%, transparent);
+}
+
+.sessionId {
+  background: color-mix(in srgb, var(--muted-foreground) 8%, var(--card));
+  color: var(--muted-foreground);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: 1px solid color-mix(in srgb, var(--muted-foreground) 15%, transparent);
+}
+
+.copyButton {
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--info) 30%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--info);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-1);
+  transition: all var(--animation-duration-fast) ease;
+  width: 24px;
+  height: 24px;
+}
+
+.copyButton:hover {
+  background: color-mix(in srgb, var(--info) 10%, transparent);
+  border-color: color-mix(in srgb, var(--info) 50%, transparent);
+}
+
+.errorDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  width: 100%;
+  max-width: 500px;
+  border-top: 1px solid color-mix(in srgb, var(--card-border) 50%, var(--error) 50%);
+  padding-top: var(--spacing-6);
+}
+
+.reportButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, 
+    var(--muted-foreground) 0%,
+    color-mix(in srgb, var(--muted-foreground) 80%, var(--primary) 20%) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+  font-family: var(--font-family-base);
+  font-weight: 500;
+}
+
+.reportButton:hover {
+  border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+  color: var(--primary);
+  -webkit-text-fill-color: var(--primary);
+}
+
+.debugInfo {
+  width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.debugInfo summary {
+  background: var(--muted);
+  padding: var(--spacing-3);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.debugInfo summary:hover {
+  background: var(--muted-hover);
+}
+
+.errorStack {
+  background: var(--surface);
+  color: var(--surface-foreground);
+  font-family: var(--font-family-monospace);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: var(--spacing-4);
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .errorContainer {
+    padding: var(--spacing-3);
+  }
+
+  .errorCard {
+    padding: var(--card-padding);
+    max-width: 100%;
+  }
+
+  .errorTitle {
+    font-size: 1.75rem;
+  }
+
+  .errorMessage {
+    font-size: 1rem;
+  }
+
+  .errorActions {
+    gap: var(--spacing-2);
+  }
+
+  .element3 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .errorContainer {
+    padding: var(--spacing-2);
+  }
+
+  .errorCard {
+    padding: var(--card-padding-sm);
+    border-radius: var(--radius-xl);
+  }
+
+  .errorTitle {
+    font-size: 1.5rem;
+  }
+
+  .errorIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .element2 {
+    display: none;
+  }
+}
+
+/* Accessibility and reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .floatingElement {
+    animation: none;
+  }
+  
+  .spinner {
+    animation: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .errorCard {
+    border-width: 2px;
+    border-color: var(--error);
+  }
+  
+  .errorTitle {
+    background: none;
+    color: var(--error);
+    -webkit-text-fill-color: unset;
+  }
+  
+  .floatingElement {
+    opacity: 0.5;
+  }
+}
+
+/* Dark mode enhancements */
+:global(.dark) .errorCard {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 85%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 75%, var(--error) 5%) 100%);
+  border-color: color-mix(in srgb, var(--border) 70%, var(--error) 30%);
+  box-shadow: 
+    var(--shadow-2xl),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
+}
+
+:global(.dark) .errorStack {
+  background: color-mix(in srgb, var(--surface) 90%, black 10%);
+}

@@ -1,0 +1,96 @@
+.fallbackContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  padding: var(--spacing-lg);
+  text-align: center;
+  font-family: var(--font-family-base);
+}
+
+.fallbackContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  max-width: 500px;
+  padding: var(--spacing-xl);
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.fallbackIcon {
+  width: 48px;
+  height: 48px;
+  color: var(--destructive);
+}
+
+.fallbackTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--heading-foreground);
+  margin: 0;
+}
+
+.fallbackMessage {
+  font-size: var(--font-size-md);
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.errorId {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius);
+}
+
+.fallbackActions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border: 1px solid var(--border);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.actionButton:hover {
+  background-color: color-mix(in srgb, var(--primary) 90%, black);
+  box-shadow: var(--shadow-sm);
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.actionButton:first-of-type {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.actionButton:first-of-type:hover {
+  background-color: var(--muted);
+}

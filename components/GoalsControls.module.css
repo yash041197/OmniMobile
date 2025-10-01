@@ -1,0 +1,147 @@
+.controlsContainer {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--card) 85%, transparent) 0%, 
+    color-mix(in srgb, var(--card) 75%, var(--secondary) 6%) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 
+    var(--shadow-float-medium),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-border) 70%, var(--secondary) 15%);
+  padding: var(--spacing-6) var(--card-padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--card-gap);
+  transition: 
+    box-shadow var(--animation-duration-normal) ease,
+    transform var(--animation-duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.controlsContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--secondary) 8%, transparent),
+    transparent
+  );
+  transition: left 1s ease;
+}
+
+.controlsContainer:hover {
+  box-shadow: 
+    var(--shadow-float-strong),
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--secondary) 35%, var(--card-border));
+}
+
+.controlsContainer:hover::before {
+  left: 100%;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.selectTrigger {
+  min-width: 160px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--background) 90%, transparent) 0%, 
+    color-mix(in srgb, var(--background) 80%, var(--primary) 5%) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--border) 60%, var(--primary) 25%);
+  transition: all var(--animation-duration-fast) ease;
+  box-shadow: 
+    var(--shadow-sm),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.selectTrigger::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 5%, transparent),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.selectTrigger:hover {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--background) 85%, transparent) 0%, 
+    color-mix(in srgb, var(--background) 75%, var(--primary) 8%) 100%);
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+  box-shadow: 
+    var(--shadow-md),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+  transform: translateY(-1px);
+}
+
+.selectTrigger:hover::before {
+  left: 100%;
+}
+
+.addButtonGroup {
+  display: flex;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .controlsContainer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--spacing-5) var(--card-padding-sm);
+    gap: var(--spacing-4);
+  }
+
+  .filterGroup {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-3);
+  }
+
+  .selectTrigger {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .addButtonGroup {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--spacing-3);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .controlsContainer:hover {
+    transform: none;
+  }
+  
+  .controlsContainer::before,
+  .selectTrigger::before {
+    display: none;
+  }
+}

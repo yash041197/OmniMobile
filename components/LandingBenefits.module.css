@@ -1,0 +1,361 @@
+.benefitsSection {
+  background: linear-gradient(135deg, 
+    var(--background) 0%, 
+    color-mix(in srgb, var(--surface) 80%, var(--primary) 2%) 50%,
+    var(--background) 100%);
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+/* Glass Morphism Overlay */
+.glassOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+      color-mix(in srgb, var(--primary) 8%, transparent) 0%, 
+      transparent 50%),
+    linear-gradient(135deg, 
+      color-mix(in srgb, var(--surface) 5%, transparent) 0%,
+      color-mix(in srgb, var(--background) 3%, transparent) 100%);
+  backdrop-filter: blur(0.5px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Floating Background Elements */
+.floatingElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floatingElement {
+  position: absolute;
+  border-radius: var(--radius-full);
+  opacity: 0.4;
+  animation: float 8s ease-in-out infinite;
+  backdrop-filter: blur(2px);
+}
+
+.element1 {
+  top: 15%;
+  left: 5%;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 15%, transparent),
+    color-mix(in srgb, var(--secondary) 10%, transparent));
+  animation-delay: 0s;
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.element2 {
+  bottom: 20%;
+  right: 10%;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--secondary) 12%, transparent),
+    color-mix(in srgb, var(--accent) 8%, transparent));
+  animation-delay: 2s;
+  border: 1px solid color-mix(in srgb, var(--secondary) 15%, transparent);
+}
+
+.element3 {
+  top: 60%;
+  left: 15%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--accent) 10%, transparent), 
+    transparent);
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(3deg); }
+  50% { transform: translateY(-8px) rotate(-3deg); }
+  75% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.sectionContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-20) var(--spacing-4);
+  position: relative;
+  z-index: 2;
+}
+
+/* Animation Classes */
+.animateOnScroll {
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--animation-delay, 0s);
+}
+
+.animateOnScroll.animate {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sectionTitle {
+  font-family: var(--font-family-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  text-align: center;
+  color: var(--foreground);
+  margin: 0 0 var(--spacing-16);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.gradientText {
+  background: linear-gradient(135deg, 
+    var(--primary) 0%, 
+    var(--secondary) 50%,
+    var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-8);
+  align-items: start;
+}
+
+.benefitCard {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--surface) 90%, transparent),
+    color-mix(in srgb, var(--card) 80%, transparent));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-8);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--foreground) 6%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.benefitCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--primary) 3%, transparent) 0%,
+    transparent 50%,
+    color-mix(in srgb, var(--secondary) 2%, transparent) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.benefitCard:hover::before {
+  opacity: 1;
+}
+
+.benefitCard:hover {
+  transform: translateY(-12px) rotateX(5deg) rotateY(5deg);
+  box-shadow: 
+    0 20px 60px color-mix(in srgb, var(--foreground) 12%, transparent),
+    0 8px 32px color-mix(in srgb, var(--primary) 15%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.cardGlow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, 
+    color-mix(in srgb, var(--primary) 15%, transparent) 0%,
+    transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.benefitCard:hover .cardGlow {
+  opacity: 1;
+}
+
+.benefitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    var(--primary) 0%, 
+    color-mix(in srgb, var(--primary) 80%, var(--secondary) 20%) 100%);
+  border-radius: var(--radius-2xl);
+  color: var(--primary-foreground);
+  margin-bottom: var(--spacing-6);
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--primary) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 20%, transparent);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.benefitIcon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, white 25%, transparent),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.benefitCard:hover .benefitIcon {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    0 16px 48px color-mix(in srgb, var(--primary) 40%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 30%, transparent);
+}
+
+.benefitCard:hover .benefitIcon::before {
+  left: 100%;
+}
+
+.benefitIcon svg {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.3s ease;
+}
+
+.benefitCard:hover .benefitIcon svg {
+  transform: scale(1.1);
+}
+
+.benefitTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 var(--spacing-4);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.benefitDescription {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sectionContent {
+    padding: var(--spacing-16) var(--spacing-4);
+  }
+
+  .sectionTitle {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-12);
+  }
+
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+  }
+
+  .benefitCard {
+    padding: var(--spacing-6);
+  }
+
+  .benefitIcon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .benefitIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .benefitTitle {
+    font-size: 1.25rem;
+  }
+
+  .benefitDescription {
+    font-size: 1rem;
+  }
+
+  /* Hide some floating elements on mobile */
+  .element2,
+  .element3 {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .sectionContent {
+    padding: var(--spacing-20) var(--spacing-8);
+  }
+}
+
+@media (min-width: 1200px) {
+  .benefitsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingElement {
+    animation: none;
+  }
+  
+  .animateOnScroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .benefitCard:hover {
+    transform: translateY(-4px);
+  }
+  
+  .benefitIcon::before {
+    display: none;
+  }
+}
